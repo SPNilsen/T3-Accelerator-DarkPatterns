@@ -1,0 +1,297 @@
+/*
+ * DESIGN SYSTEM: Cinematic Ops Center — Bloomberg Terminal meets Palantir Gotham
+ * Vertical: Insurance (Claims / Fraud)
+ *
+ * Color tokens:
+ *   --t3-purple:   #8b5cf6  — investigation purple (primary accent, fraud detection)
+ *   --t3-blue:     #00a3ff  — Trace3 blue (UI chrome, interactive)
+ *   --t3-green:    #00ff88  — quantitative green (nominal/safe state)
+ *   --t3-amber:    #f59e0b  — risk warning
+ *   --t3-red:      #ef4444  — fraud confirmed
+ *   --cisco-blue:  #00b2e3  — Cisco/Webex UI only
+ *   --nvidia-green:#76b900  — NVIDIA attribution only
+ *   --rh-red:      #ee0000  — Red Hat attribution only
+ *   --bg-base:     #0a0a0f  — near-black canvas
+ *
+ * Fonts: Space Grotesk (display) + JetBrains Mono (data)
+ * Texture: dot-matrix grid at 4% opacity
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Google Fonts loaded in index.html */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  /* Brand colors */
+  --t3-purple: #8b5cf6;
+  --t3-blue: #00a3ff;
+  --t3-green: #00ff88;
+  --t3-amber: #f59e0b;
+  --t3-red: #ef4444;
+  --cisco-blue: #00b2e3;
+  --nvidia-green: #76b900;
+  --rh-red: #ee0000;
+  --bg-base: #0a0a0f;
+
+  /* Semantic tokens */
+  --background: oklch(0.055 0.01 285);
+  --foreground: oklch(0.95 0.005 285);
+  --card: oklch(0.09 0.01 285);
+  --card-foreground: oklch(0.95 0.005 285);
+  --popover: oklch(0.09 0.01 285);
+  --popover-foreground: oklch(0.95 0.005 285);
+  --primary: oklch(0.6 0.22 293);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.13 0.01 285);
+  --secondary-foreground: oklch(0.85 0.005 285);
+  --muted: oklch(0.15 0.01 285);
+  --muted-foreground: oklch(0.55 0.01 285);
+  --accent: oklch(0.6 0.22 293);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.08);
+  --ring: oklch(0.6 0.22 293);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: oklch(0.95 0.005 285);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* Dot-matrix texture overlay */
+  .dot-matrix {
+    background-image: radial-gradient(circle, rgba(139,92,246,0.25) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Scanline CRT overlay */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Purple glow utility */
+  .glow-purple {
+    filter: drop-shadow(0 0 12px rgba(139,92,246,0.85)) drop-shadow(0 0 28px rgba(139,92,246,0.45));
+  }
+
+  /* Trace3 blue glow */
+  .glow-blue {
+    filter: drop-shadow(0 0 12px rgba(0,163,255,0.85)) drop-shadow(0 0 28px rgba(0,163,255,0.45));
+  }
+
+  /* NVIDIA green glow */
+  .glow-nvidia {
+    filter: drop-shadow(0 0 12px rgba(118,185,0,0.85)) drop-shadow(0 0 28px rgba(118,185,0,0.45));
+  }
+
+  /* Cisco blue glow */
+  .glow-cisco {
+    filter: drop-shadow(0 0 12px rgba(0,178,227,0.85)) drop-shadow(0 0 28px rgba(0,178,227,0.45));
+  }
+
+  /* Red Hat red glow */
+  .glow-redhat {
+    filter: drop-shadow(0 0 12px rgba(238,0,0,0.85)) drop-shadow(0 0 28px rgba(238,0,0,0.45));
+  }
+
+  /* Amber glow for risk */
+  .glow-amber {
+    filter: drop-shadow(0 0 12px rgba(245,158,11,0.85)) drop-shadow(0 0 28px rgba(245,158,11,0.45));
+  }
+
+  /* Red glow for fraud */
+  .glow-red {
+    filter: drop-shadow(0 0 12px rgba(239,68,68,0.85)) drop-shadow(0 0 28px rgba(239,68,68,0.45));
+  }
+
+  /* Panel chrome */
+  .panel {
+    background: rgba(10,10,15,0.85);
+    border: 1px solid rgba(139,92,246,0.2);
+    backdrop-filter: blur(12px);
+  }
+
+  .panel-header {
+    background: rgba(139,92,246,0.08);
+    border-bottom: 1px solid rgba(139,92,246,0.2);
+    padding: 0.5rem 0.75rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--t3-purple);
+  }
+
+  /* Mono data readout */
+  .mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Pulsing status dot */
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  /* Scene transition */
+  .scene-enter {
+    animation: scene-fade-in 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  .scene-exit {
+    animation: scene-fade-out 0.3s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  }
+
+  /* Number roll animation */
+  .number-roll {
+    animation: number-count 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  70% { box-shadow: 0 0 0 8px transparent; opacity: 0.7; }
+  100% { box-shadow: 0 0 0 0 transparent; opacity: 1; }
+}
+
+@keyframes scene-fade-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scene-fade-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.02); }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%       { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes amber-flash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes progress-bar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes metric-reveal {
+  0%   { opacity: 0; transform: translateY(20px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-slide-up    { animation: slide-up 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .animate-float-left  { animation: float-in-left 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .animate-float-right { animation: float-in-right 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .animate-metric      { animation: metric-reveal 0.6s cubic-bezier(0.23, 1, 0.32, 1) both; }
+}
